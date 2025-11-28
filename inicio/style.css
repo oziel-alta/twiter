@@ -731,6 +731,126 @@ body {
     animation: spin 1s linear infinite;
 }
 
+/* Formulario de crear post */
+.create-post-container {
+    background: #f9fafb;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #e5e7eb;
+}
+
+.create-post-header h3 {
+    color: #1a1a1a;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.post-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1em;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+    transition: all 0.3s ease;
+}
+
+.post-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.char-count {
+    text-align: right;
+    color: #9ca3af;
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+.preview-post-image {
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 100%;
+    display: none;
+}
+
+.preview-post-image img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.preview-post-image.show {
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+/* Usuario clicable en posts */
+.post-author,
+.post-avatar {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.post-author:hover {
+    color: #667eea;
+}
+
+.post-avatar:hover {
+    transform: scale(1.05);
+}
+
+/* Botón ver más comentarios */
+.view-more-comments-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-top: 10px;
+    background: #f3f4f6;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-more-comments-btn:hover {
+    background: #e5e7eb;
+    border-color: #667eea;
+}
+
+.comments-list-limited {
+    max-height: 300px;
+    overflow: hidden;
+}
+
+.comments-list-full {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.modal-comments-content {
+    padding: 20px 30px 30px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     body {

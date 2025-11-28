@@ -2,8 +2,51 @@ import { auth, onAuthStateChanged, signOut } from '../app.js';
 
 let currentUser = null;
 
-// Función para convertir imagen a base64
+// Función para comprimir imagen
+function compressImage(file, maxWidth = 1920, maxHeight = 1080, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                // Calcular nuevas dimensiones manteniendo la proporción
+                let width = img.width;
+                let height = img.height;
+                
+                if (width > maxWidth || height > maxHeight) {
+                    const ratio = Math.min(maxWidth / width, maxHeight / height);
+                    width = width * ratio;
+                    height = height * ratio;
+                }
+                
+                // Crear canvas para redimensionar y comprimir
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                
+                // Dibujar imagen redimensionada
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                // Convertir a base64 con compresión
+                const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
+                resolve(compressedBase64);
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+// Función para convertir imagen a base64 (con compresión)
 function convertImageToBase64(file) {
+    // Si es una imagen, comprimirla primero
+    if (file.type.startsWith('image/')) {
+        return compressImage(file);
+    }
+    // Si no es imagen, convertir normalmente
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
