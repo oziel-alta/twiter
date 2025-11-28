@@ -1,45 +1,12 @@
 import { auth, provider, signInWithPopup, onAuthStateChanged } from './app.js';
 
-// Lista de correos disponibles para iniciar sesión
-// Puedes agregar más correos aquí
-const availableEmails = [
-    'usuario1@gmail.com',
-    'usuario2@gmail.com',
-    'usuario3@gmail.com'
-];
-
-// Cargar correos guardados del localStorage
-function loadSavedEmails() {
-    const savedEmails = JSON.parse(localStorage.getItem('twiter_saved_emails') || '[]');
-    return savedEmails;
-}
-
-// Guardar correo en localStorage
+// Guardar correo en localStorage (para uso futuro si es necesario)
 function saveEmail(email) {
-    const savedEmails = loadSavedEmails();
+    const savedEmails = JSON.parse(localStorage.getItem('twiter_saved_emails') || '[]');
     if (!savedEmails.includes(email)) {
         savedEmails.push(email);
         localStorage.setItem('twiter_saved_emails', JSON.stringify(savedEmails));
     }
-}
-
-// Mostrar lista de correos disponibles
-function displayEmails() {
-    const emailList = document.getElementById('email-list');
-    const savedEmails = loadSavedEmails();
-    const allEmails = [...new Set([...availableEmails, ...savedEmails])];
-    
-    if (allEmails.length === 0) {
-        emailList.innerHTML = '<li class="no-emails">No hay correos guardados. Inicia sesión con Google para agregar uno.</li>';
-        return;
-    }
-    
-    emailList.innerHTML = allEmails.map(email => `
-        <li class="email-item">
-            <span class="email-icon">📧</span>
-            <span class="email-text">${email}</span>
-        </li>
-    `).join('');
 }
 
 // Verificar si el usuario existe en la base de datos
@@ -112,10 +79,8 @@ onAuthStateChanged(auth, async (user) => {
             // Usuario nuevo - redirigir a perfil para completar registro
             window.location.href = 'perfil/perfil.html';
         }
-    } else {
-        // Mostrar correos disponibles
-        displayEmails();
     }
+    // Ya no mostramos la lista de correos, solo el botón de login
 });
 
 // Event listeners
