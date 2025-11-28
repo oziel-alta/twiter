@@ -42,6 +42,25 @@ function displayEmails() {
     `).join('');
 }
 
+// Verificar si el usuario existe en la base de datos
+async function verificarUsuario(email) {
+    try {
+        const response = await fetch('conexion/verificar_usuario.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email: email })
+        });
+        
+        const result = await response.json();
+        return result;
+    } catch (error) {
+        console.error('Error al verificar usuario:', error);
+        return { success: false, existe: false };
+    }
+}
+
 // Iniciar sesión con Google
 async function signInWithGoogle() {
     const loading = document.getElementById('loading');
@@ -61,8 +80,16 @@ async function signInWithGoogle() {
             saveEmail(user.email);
         }
         
-        // Redirigir a perfil.html
-        window.location.href = 'perfil/perfil.html';
+        // Verificar si el usuario existe en la base de datos
+        const verificacion = await verificarUsuario(user.email);
+        
+        if (verificacion.success && verificacion.existe) {
+            // Usuario existente - redirigir al muro de inicio
+            window.location.href = 'inicio/inicio.html';
+        } else {
+            // Usuario nuevo - redirigir a perfil para completar registro
+            window.location.href = 'perfil/perfil.html';
+        }
         
     } catch (error) {
         console.error('Error al iniciar sesión:', error);
@@ -73,10 +100,18 @@ async function signInWithGoogle() {
 }
 
 // Verificar si ya hay una sesión activa
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
     if (user) {
-        // Si ya hay una sesión activa, redirigir a perfil
-        window.location.href = 'perfil/perfil.html';
+        // Verificar si el usuario existe en la base de datos
+        const verificacion = await verificarUsuario(user.email);
+        
+        if (verificacion.success && verificacion.existe) {
+            // Usuario existente - redirigir al muro de inicio
+            window.location.href = 'inicio/inicio.html';
+        } else {
+            // Usuario nuevo - redirigir a perfil para completar registro
+            window.location.href = 'perfil/perfil.html';
+        }
     } else {
         // Mostrar correos disponibles
         displayEmails();
